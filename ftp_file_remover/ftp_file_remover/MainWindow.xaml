@@ -5,8 +5,307 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ftp_file_remover"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="FTP Retention Manager — Czyszczenie zasobów według daty"
+        Height="740" Width="1120"
+        MinHeight="660" MinWidth="960"
+        WindowStartupLocation="CenterScreen"
+        Background="#0F172A"
+        Foreground="#F8FAFC"
+        FontFamily="Segoe UI">
 
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="#0284C7" CornerRadius="6" Padding="8,4" Margin="0,0,10,0">
+                        <TextBlock Text="FTP / FTPS" FontWeight="Bold" FontSize="11" Foreground="White"/>
+                    </Border>
+                    <TextBlock Text="FTP Retention &amp; Cleanup Manager"
+                               FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextPrimary}"/>
+                </StackPanel>
+                <TextBlock Text="Automatyczne wyszukiwanie i usuwanie przestarzałych plików oraz katalogów z serwera FTP"
+                           FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <Border Grid.Column="1" Background="#1E293B" BorderBrush="#334155" BorderThickness="1"
+                    CornerRadius="20" Padding="14,6" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="StatusIndicatorDot" Width="9" Height="9" Fill="#F59E0B" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="StatusHeaderText" Text="Niepołączono" FontSize="12.5" FontWeight="SemiBold" Foreground="#E2E8F0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="410"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                        <TextBlock Text="1. Konfiguracja połączenia FTP" FontSize="15" FontWeight="Bold"/>
+                        <TextBlock Text="Wybierz metodę dostarczenia poświadczeń serwera"
+                                   FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,2,0,0"/>
+                    </StackPanel>
+
+                    <TabControl x:Name="AuthModeTabControl" Grid.Row="1"
+                                Background="Transparent" BorderThickness="0" Padding="0">
+
+                        <TabItem Header="✍️ Ręcznie">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="85"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="Adres hosta / IP" Style="{StaticResource FieldLabelStyle}"/>
+                                            <TextBox x:Name="HostTextBox" Text="ftp.mojserwer.pl"/>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="Port" Style="{StaticResource FieldLabelStyle}"/>
+                                            <TextBox x:Name="PortTextBox" Text="21"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <StackPanel Margin="0,0,0,10">
+                                        <TextBlock Text="Nazwa użytkownika (Login)" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="UsernameTextBox" Text="admin_backup"/>
+                                    </StackPanel>
+
+                                    <StackPanel Margin="0,0,0,12">
+                                        <TextBlock Text="Hasło" Style="{StaticResource FieldLabelStyle}"/>
+                                        <PasswordBox x:Name="PasswordBox"/>
+                                    </StackPanel>
+
+                                    <StackPanel Margin="0,0,0,12">
+                                        <TextBlock Text="Katalog bazowy na serwerze" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="RemotePathTextBox" Text="/backups/prod/"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </TabItem>
+
+                        <TabItem Header="📄 Plik TXT">
+                            <StackPanel Margin="0,14,0,0">
+                                <TextBlock Text="Ścieżka do pliku tekstowego (.txt)" Style="{StaticResource FieldLabelStyle}"/>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="8"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TxtFilePathTextBox" IsReadOnly="True" Text="Nie wybrano pliku..."/>
+                                    <Button Grid.Column="2" Content="Wybierz..." Style="{StaticResource SecondaryButtonStyle}"
+                                            Click="BrowseTxtFile_Click"/>
+                                </Grid>
+
+                                <Border Background="#0B1120" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,4,0,10">
+                                    <StackPanel>
+                                        <TextBlock Text="Oczekiwany format pliku TXT (klucz=wartość):"
+                                                   FontSize="11.5" FontWeight="SemiBold" Foreground="#38BDF8" Margin="0,0,0,6"/>
+                                        <TextBlock FontFamily="Consolas" FontSize="11.5" Foreground="#CBD5E1"
+                                                   Text="host=ftp.mojserwer.pl&#x0a;port=21&#x0a;user=admin_backup&#x0a;password=TajneHaslo123&#x0a;path=/backups/prod/&#x0a;"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Text="Podgląd wczytanych danych:" Style="{StaticResource FieldLabelStyle}"/>
+                                <TextBox x:Name="TxtPreviewTextBox" Height="115" IsReadOnly="True"
+                                         AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                                         FontFamily="Consolas" FontSize="12"
+                                         Text="Brak załadowanego pliku konfiguracyjnego."/>
+                            </StackPanel>
+                        </TabItem>
+
+                        <TabItem Header="🧩 Plik XML">
+                            <StackPanel Margin="0,14,0,0">
+                                <TextBlock Text="Ścieżka do pliku konfiguracyjnego (.xml)" Style="{StaticResource FieldLabelStyle}"/>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="8"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="XmlFilePathTextBox" IsReadOnly="True" Text="Nie wybrano pliku..."/>
+                                    <Button Grid.Column="2" Content="Wybierz..." Style="{StaticResource SecondaryButtonStyle}"
+                                            Click="BrowseXmlFile_Click"/>
+                                </Grid>
+
+                                <Border Background="#0B1120" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,4,0,10">
+                                    <StackPanel>
+                                        <TextBlock Text="Oczekiwana struktura XML:"
+                                                   FontSize="11.5" FontWeight="SemiBold" Foreground="#38BDF8" Margin="0,0,0,6"/>
+                                        <TextBlock FontFamily="Consolas" FontSize="11" Foreground="#CBD5E1"
+                                                   Text="&lt;FtpConfig&gt;&#x0a;  &lt;Host&gt;ftp.mojserwer.pl&lt;/Host&gt;&#x0a;  &lt;Port&gt;21&lt;/Port&gt;&#x0a;  &lt;Username&gt;admin_backup&lt;/Username&gt;&#x0a;  &lt;Password&gt;TajneHaslo123&lt;/Password&gt;&#x0a;  &lt;RemotePath&gt;/backups/&lt;/RemotePath&gt;&#x0a;&lt;/FtpConfig&gt;"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                    <Button Content="Generuj szablon XML" Style="{StaticResource SecondaryButtonStyle}"
+                                            Click="ExportXmlTemplate_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </TabItem>
+                    </TabControl>
+
+                    <StackPanel Grid.Row="2" Margin="0,14,0,0">
+                        <Separator Background="#334155" Margin="0,0,0,12"/>
+                        <Button x:Name="TestConnectionButton" Content="🔌 Testuj połączenie z serwerem FTP"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Click="TestConnectionButton_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="16"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="2. Kryteria usuwania danych na podstawie daty" FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="14"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="14"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Warunek daty modyfikacji" Style="{StaticResource FieldLabelStyle}"/>
+                                <ComboBox x:Name="DateConditionComboBox" Height="34" SelectedIndex="0" FontSize="13">
+                                    <ComboBoxItem Content="Starsze niż wybrana data"/>
+                                    <ComboBoxItem Content="Dokładnie z dnia"/>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Data graniczna" Style="{StaticResource FieldLabelStyle}"/>
+                                <DatePicker x:Name="CutoffDatePicker" Height="34" FontSize="13" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="Maska plików (opcjonalnie)" Style="{StaticResource FieldLabelStyle}"/>
+                                <TextBox x:Name="FileFilterTextBox" TextChanged="BlockDeletionOfEmptyFolders"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <CheckBox x:Name="DeleteEmptyFoldersCheckBox" Content="Usuń puste foldery" IsChecked="False"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Button x:Name="ScanButton" Content="🔍 Skanuj (Podgląd)"
+                                        Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,10,0"
+                                        Click="ScanButton_Click"/>
+                                <Button x:Name="DeleteButton" Content="🗑️ Usuń dopasowane"
+                                        Style="{StaticResource DangerButtonStyle}"
+                                        Click="DeleteButton_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="12"/>
+                            <RowDefinition Height="130"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0" Margin="0,0,0,10">
+                            <TextBlock Text="3. Podgląd plików zakwalifikowanych do usunięcia" FontSize="15" FontWeight="Bold"/>
+                            <TextBlock x:Name="FilesSummaryText" Text="Znaleziono: 0 plików (0 MB)"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                                       FontSize="12.5" FontWeight="SemiBold" Foreground="#38BDF8"/>
+                        </Grid>
+
+                        <DataGrid x:Name="FilesDataGrid" Grid.Row="1"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  IsReadOnly="True"
+                                  Background="#0B1120"
+                                  Foreground="#F8FAFC"
+                                  RowBackground="#0F172A"
+                                  AlternatingRowBackground="#131C31"
+                                  GridLinesVisibility="Horizontal"
+                                  HorizontalGridLinesBrush="#1E293B"
+                                  BorderBrush="#334155"
+                                  BorderThickness="1"
+                                  HeadersVisibility="Column"
+                                  RowHeight="30"
+                                  Grid.RowSpan="3">
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="#1E293B"/>
+                                    <Setter Property="Foreground" Value="#94A3B8"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="FontSize" Value="12"/>
+                                    <Setter Property="Padding" Value="10,7"/>
+                                    <Setter Property="BorderBrush" Value="#334155"/>
+                                    <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Nazwa pliku" Binding="{Binding Name}" Width="2*"/>
+                                <DataGridTextColumn Header="Ścieżka zdalna" Binding="{Binding RemotePath}" Width="2*"/>
+                                <DataGridTextColumn Header="Data modyfikacji" Binding="{Binding ModifiedDate}" Width="140"/>
+                                <DataGridTextColumn Header="Rozmiar" Binding="{Binding SizeFormatted}" Width="95"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="220"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Name="FooterStatusText" Grid.Column="0"
+                       Text="Wskazówka: Najpierw użyj 'Skanuj (Podgląd)', aby zweryfikować pliki przed trwałym usunięciem."
+                       FontSize="12" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center"/>
+
+        </Grid>
     </Grid>
 </Window>

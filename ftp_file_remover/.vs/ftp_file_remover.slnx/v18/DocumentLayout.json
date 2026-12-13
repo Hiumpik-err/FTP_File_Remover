@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\kamil\\Desktop\\FTP_project\\ftp_file_remover\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5358620E-B089-4136-9F6D-CB11A073FB32}|ftp_file_remover\\ftp_file_remover.csproj|c:\\users\\kamil\\desktop\\ftp_project\\ftp_file_remover\\ftp_file_remover\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{5358620E-B089-4136-9F6D-CB11A073FB32}|ftp_file_remover\\ftp_file_remover.csproj|solutionrelative:ftp_file_remover\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{FB659144-4BD0-4BAC-8AF0-0C7533D723DC}|ftp_file_remover\\ftp_file_remover.csproj|c:\\users\\kamil\\desktop\\ftp_project\\ftp_file_remover\\ftp_file_remover\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{FB659144-4BD0-4BAC-8AF0-0C7533D723DC}|ftp_file_remover\\ftp_file_remover.csproj|solutionrelative:ftp_file_remover\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5358620E-B089-4136-9F6D-CB11A073FB32}|ftp_file_remover\\ftp_file_remover.csproj|c:\\users\\kamil\\desktop\\ftp_project\\ftp_file_remover\\ftp_file_remover\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5358620E-B089-4136-9F6D-CB11A073FB32}|ftp_file_remover\\ftp_file_remover.csproj|solutionrelative:ftp_file_remover\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{FB659144-4BD0-4BAC-8AF0-0C7533D723DC}|ftp_file_remover\\ftp_file_remover.csproj|c:\\users\\kamil\\desktop\\ftp_project\\ftp_file_remover\\ftp_file_remover\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FB659144-4BD0-4BAC-8AF0-0C7533D723DC}|ftp_file_remover\\ftp_file_remover.csproj|solutionrelative:ftp_file_remover\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB659144-4BD0-4BAC-8AF0-0C7533D723DC}|ftp_file_remover\\ftp_file_remover.csproj|c:\\users\\kamil\\desktop\\ftp_project\\ftp_file_remover\\ftp_file_remover\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{FB659144-4BD0-4BAC-8AF0-0C7533D723DC}|ftp_file_remover\\ftp_file_remover.csproj|solutionrelative:ftp_file_remover\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,8 +22,20 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "App.xaml",
+              "DocumentMoniker": "C:\\Users\\kamil\\Desktop\\FTP_project\\ftp_file_remover\\ftp_file_remover\\App.xaml",
+              "RelativeDocumentMoniker": "ftp_file_remover\\App.xaml",
+              "ToolTip": "C:\\Users\\kamil\\Desktop\\FTP_project\\ftp_file_remover\\ftp_file_remover\\App.xaml",
+              "RelativeToolTip": "ftp_file_remover\\App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-11T11:59:27.011Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -40,7 +56,7 @@
               "RelativeDocumentMoniker": "ftp_file_remover\\MainWindow.xaml.cs",
               "ToolTip": "C:\\Users\\kamil\\Desktop\\FTP_project\\ftp_file_remover\\ftp_file_remover\\MainWindow.xaml.cs",
               "RelativeToolTip": "ftp_file_remover\\MainWindow.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAANgAAAAAAAAAAAAswOAAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-22T12:49:53.008Z",
               "EditorCaption": ""

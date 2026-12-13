@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "ekIlzQt+Z+o=",
+  "dgSpecHash": "+4OzZ3qDs/w=",
   "success": true,
   "projectFilePath": "C:\\Users\\kamil\\Desktop\\FTP_project\\ftp_file_remover\\ftp_file_remover\\ftp_file_remover.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "C:\\Users\\kamil\\.nuget\\packages\\fluentftp\\55.1.0\\fluentftp.55.1.0.nupkg.sha512"
+  ],
   "logs": []
 }

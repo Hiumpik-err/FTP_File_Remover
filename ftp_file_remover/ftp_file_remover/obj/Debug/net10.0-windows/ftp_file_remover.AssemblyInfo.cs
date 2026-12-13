@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ftp_file_remover")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d8ea83eb5e9de2e829308cb5cb6894a7eb42051c")]
 [assembly: System.Reflection.AssemblyProductAttribute("ftp_file_remover")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ftp_file_remover")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
